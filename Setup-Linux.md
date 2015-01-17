@@ -1,15 +1,15 @@
-### Recommended setup
+**Recommended setup**
 
 * __KDevelop 4__ (includes cmake)
 * __Qt 5 (=> 5.2)__ (Google for installation guide for your linux version)
 
-### Required packages
+**Required packages**
 
 * __CMake 2.8 (=> 2.8.4)__ apt-get install cmake
 * __Qt 4 or 5 (=> 4.8)__ apt-get install libqt4-dev
 (May require run: apt-get install libicu48)
 
-### Setup Instructions
+**Setup Instructions**
 
 1. Clone all repos to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo-dev will put your files in _C:/Inviwo/inviwo-dev_
 
@@ -21,7 +21,7 @@
 
 5. DONE!
 
-### Troubleshooting
+**Troubleshooting**
 
 For Ubuntu [12.04]
 
