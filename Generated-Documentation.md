@@ -1,4 +1,4 @@
-Inviwo v0.9 Documentation
+**Inviwo v0.9 Documentation**
 
 [Core](http://www.inviwo.org/docs/v0.9/core/html/annotated.html) - Core functionality of Inviwo
 
