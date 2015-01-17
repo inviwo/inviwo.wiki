@@ -1,4 +1,4 @@
-### Recommended
+### Recommended setup
 
 * __KDevelop 4__ (includes cmake)
 * __Qt 5 (=> 5.2)__ (Google for installation guide for your linux version)
