@@ -1,14 +1,14 @@
 To build from source, use [homebrew](http://brew.sh/) to install packages.
 
-### Required packages
+**Required packages**
 * __XCode__ 
 * __CMake => 2.8.4__ brew install cmake
 * __Qt5__ brew install qt5
 
-### Optional packages
+**Optional packages**
 * __Python3__ brew install python3
 
-### Setup Instructions
+**Setup Instructions**
 1. Clone all repos to your computer. Remember that you choose the parent directory of the repo, such that choosing _~/Inviwo_ for inviwo-dev will put your files in _~/Inviwo/inviwo-dev_
 
 2. Run CMake (terminal or gui) and run configure using the inviwo-dev directory as your source, and a build directory of your choice outside of the source code.
