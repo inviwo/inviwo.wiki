@@ -1,6 +1,6 @@
 = Welcome to  the Inviwo Github Wiki =
 
-[Inviwo Doxygen](https://github.com/inviwo/inviwo/wiki/Generated-Documentation) - Generated documentation
+[Inviwo Doxygen v0.9.4](http://www.inviwo.org/docs/v0.9.4/inviwo/html/) - Generated documentation
 
 Guide: [Setup Windows](https://github.com/inviwo/inviwo/wiki/Setup-Windows)
 
