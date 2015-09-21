@@ -4,7 +4,7 @@
 
 **1)** Install development software and libraries
 
-* Visual Studio (2008, 2012, and 2013 is frequently tested)
+* Visual Studio minimum 2013. (2013 and 2015 is frequently tested)
 * [CMake 3.* or 2.8](http://www.cmake.org/cmake/resources/software.html) (=> 2.8.11) (Install and choose to add CMake to your PATH)  
 * [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5 recommended)
     Select a binary of this sort:  __`qt-opensource-windows-x86-msvc2013_64_opengl-5.4.1.exe`__
