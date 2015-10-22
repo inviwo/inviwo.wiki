@@ -6,4 +6,4 @@ Guide: [Setup OSX](https://github.com/inviwo/inviwo/wiki/Setup-OSX)
 
 Guide: [Setup Linux](https://github.com/inviwo/inviwo/wiki/Setup-Linux)
 
-Documentation: [Inviwo Doxygen v0.9.4](http://www.inviwo.org/docs/v0.9.4/inviwo/html/)
+Documentation: [Inviwo Doxygen v0.9.5](http://www.inviwo.org/docs/v0.9.5/inviwo/html/)
