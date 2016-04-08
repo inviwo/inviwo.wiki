@@ -185,40 +185,80 @@ A new module can easily be create by using [make-new-module](#module-creation) s
 ## Unittest
 
 ## Regression tests
-
-A master python script would find all the regression folders for all modules that are loaded, with the help of cmake. 
- It will then run 
-```bash
-./inviwo -p run.py -w workspace.inv 
+The regression.py script in the tools folder it use to generate regression reports.
 ```
-for each of them. run.py should generate a test report. 
-the master script then collects all reports and presents them in a nice way
+usage: regression.py [-h] -i INVIWO [-c CONFIG] [-o OUTPUT]
+                     [-r [REPOS [REPOS ...]]] [-m [MODULES [MODULES ...]]]
+                     [-s [SLICE]] [--include [INCLUDE]] [--exclude [EXCLUDE]]
+                     [-l] [--imagetolerance IMAGETOLERANCE]
 
-Proposed folder structure 
+Run regression tests
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -i INVIWO, --inviwo INVIWO
+                        Paths to inviwo executable (default: None)
+  -c CONFIG, --config CONFIG
+                        A configure file (default: )
+  -o OUTPUT, --output OUTPUT
+                        Path to output (default: None)
+  -r [REPOS [REPOS ...]], --repos [REPOS [REPOS ...]]
+                        Paths to inviwo repos (default: None)
+  -m [MODULES [MODULES ...]], --modules [MODULES [MODULES ...]]
+                        Paths to folders with modules (default: [])
+  -s [SLICE], --slice [SLICE]
+                        Specifiy a specific slice of tests to run (default: )
+  --include [INCLUDE]   Include filter (default: )
+  --exclude [EXCLUDE]   Exclude filter (default: )
+  -l, --list            List all tests (default: False)
+  --imagetolerance IMAGETOLERANCE
+                        Tolerance when comparing images (default: 0.0)
+```
+
+The most basic usage is by running
+```
+python3 regression.py -i <path/to/inviwo.exe>
+```
+the script will the automatically try and find a configfile called pyconfig.ini somewhere in that path
+and that file is automatically generated there by CMake by default.
+
+After the script has run it will by default generete a html report in the ```<buildfolder>/regress/report.html```
+
+The regression script will by default look for regression test at the ```<module>/test/regression```
+where it will assume a folder structure like this. The script will use the first ".ivw" file as is finds as workspace 
+and the first "*.py" file as a script file. The script file is optional. All "*.png" will be assumed to be reference files
+and will be compare to the genrerated images from the workspace/script.
 ```
 ────▶regression               
      │                        
      ├───▶test1               
      │    │                   
-     │    ├──▶workspace.inv   
+     │    ├──▶test1.inv   
      │    │                   
-     │    ├──▶run.py          
-     │    │                   
-     │    ├──▶refimg1.png     
-     │    │                   
-     │    └──▶refimg2.png     
+     │    └──▶canvas1.png     
      │                        
      └───▶test2               
           │                   
-          ├──▶workspace.inv   
+          ├──▶test2.inv   
           │                   
-          ├──▶run.py          
+          ├──▶script.py          
           │                   
-          ├──▶refimg1.png     
+          ├──▶config.json          
           │                   
-          └──▶refimg2.png     
+          ├──▶canvas1.png     
+          │                   
+          └──▶canvas2.png     
 ```
-
+Aditionally a "config.json" file can optionally be added, where one can specify a toloerance per reference image 
+```
+{
+  "image_test" :  {
+    "differenceTolerance" : {
+       "canvas1.png"   : 0.00001
+    }
+  }
+}
+```
 
 # Developer Utils
 
@@ -248,7 +288,7 @@ optional arguments:
 ```
 
 
-## Processor creation
+## File/Processor creation
 ```
 usage: make-new-files.py [-h] [-p] [-i IVWPATH] [-c BUILDDIR] [-nh] [-ns] [-f]
                          [-v] [-g] [-d] [--force]
