@@ -5,7 +5,14 @@
     * [Linux](Setup-Linux)
     * [CMake](CMake-Tips)
  * Documentation
-     * [Spaces-and-Transforms](Spaces-and-Transforms)
-     * [Documentation](Documentation-guide)
+    * [Manual](Manual)
+    * [Spaces-and-Transforms](Spaces-and-Transforms)
+    * [Documentation](Documentation-guide)
  * Development:
-    * [Make New Files](Make-New-Files) 
+    * [Development Changelog](Development-changelog)
+    * [Coding Conventions](Coding-Conventions)
+    * [Spaces-and-Transforms](Spaces-and-Transforms)
+    * [Bug Reports](Bug-Reports)
+    * [C++11](C--11)
+    * [Clang-modernizr](Clang-modernizr)
+ 
