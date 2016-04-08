@@ -1,12 +1,12 @@
 **Recommended setup**
 
 * __KDevelop 4__ (includes cmake)
-* __Qt 5 (=> 5.2)__ (Google for installation guide for your linux version)
+* __Qt 5 (>= 5.3)__ (Google for installation guide for your linux version)
 
 **Required packages**
 
 * __CMake 2.8 (=> 2.8.4)__ apt-get install cmake
-* __Qt 4 or 5 (=> 4.8)__ apt-get install libqt4-dev
+* __Qt 5 (>= 5.3)__ apt-get install libqt5-dev
 (May require run: apt-get install libicu48)
 
 **Setup Instructions**

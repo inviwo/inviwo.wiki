@@ -6,7 +6,7 @@
 
 * Visual Studio (2013 is frequently tested)
 * [CMake 3.* or 2.8](http://www.cmake.org/cmake/resources/software.html) (=> 2.8.11) (Install and choose to add CMake to your PATH)  
-* [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5 recommended)
+* [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5.3+ recommended)
     Select a binary of this sort:  __`qt-opensource-windows-x86-msvc2013_64_opengl-5.4.1.exe`__
     Make sure that you get one for the __Visual Studio__ version that you are using. And if you plan to build inviwo in 64-bits (recommended) make sure you have __'64'__ in the name. Qt also comes without OpenGL by default so make sure you have __'opengl'__ in the name. After installing make sure that the Qt bin folder is in the system path. Then CMake will have a much easier time finding the dependencies, and inviwo will be able to find any lib files.
 * Any Git client, [SourceTree](http://www.sourcetreeapp.com/) or [TortoiseGit](https://code.google.com/p/tortoisegit/) is recommended.
@@ -18,3 +18,16 @@
 **4)** Add path to modules outside of inviwo-dev in **IVW_EXTERNAL_MODULES** in the format of _C:/Inviwo/otherrepo/modules;C:/mysite/myrepo/mymodules;_. Note use of front slash and no space between modules. Run configure.
 
 **5)** Generate and start up your development environment!!!
+
+***
+
+**Recommended Visual studio setup (Optional)**
+
+* Keep computer responsive during compiling. 
+
+Make sure that multiplying the two following options does not exceed the number of cores your computer has. Recommended on an 8-core machine: 1) 2-4,  2) 4.
+
+**1)** Visual Studio: Tools->OptionsProjects and Solutions->Build and Run->maximum number of parallel project builds 
+
+**2)** CMake: Set IVW_MULTIPROCESSOR_COUNT.
+
