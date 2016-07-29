@@ -6,7 +6,6 @@
     * [CMake](CMake-Tips)
  * Documentation
     * [Manual](Manual)
-    * [Spaces-and-Transforms](Spaces-and-Transforms)
     * [Documentation](Documentation-guide)
  * Development:
     * [Development Changelog](Development-changelog)
