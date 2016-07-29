@@ -7,7 +7,7 @@ The data flow in such a network runs from top to bottom, and the nodes are refer
 processors. Besides these processors two more first class objects exist. Ports, which are 
 used to exchange data in between processors, and properties, which define the state of a processor.
 
-![Inviwo Application](images/inviwoapp_annotated_new.png)
+[[images/inviwoapp_annotated_new.png]]
 
 # Network
 
