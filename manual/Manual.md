@@ -43,7 +43,7 @@ Solid line represent ownership, dashed lines represents references.
 
 ## Processor
 
-![Processor](images/processor_annotated.png)
+[[images/processor_annotated.png]]
 
 Processors are the primary objects the user interacts with inside the network editor. 
 Usually, they are dragged from the processor list on the left onto the network editor,
