@@ -7,6 +7,8 @@ The data flow in such a network runs from top to bottom, and the nodes are refer
 processors. Besides these processors two more first class objects exist. Ports, which are 
 used to exchange data in between processors, and properties, which define the state of a processor.
 
+![Inviwo Application](images/inviwoapp_annotated_new.png)
+
 # Network
 
 Ownership hierarchy of inviwo network components
@@ -37,7 +39,11 @@ Ownership hierarchy of inviwo network components
 ```
 Solid line represent ownership, dashed lines represents references.  
 
+
+
 ## Processor
+
+![Processor](images/processor_annotated.png)
 
 Processors are the primary objects the user interacts with inside the network editor. 
 Usually, they are dragged from the processor list on the left onto the network editor,
@@ -96,9 +102,91 @@ Resizing options for image ports
 ## Connections
 ## Links
 
+# Data Structures
+## Data and Representations
+In Inviwo the main core data structures (Volume, Image, Layer, Mesh, Buffer) use a pattering of handles and representations. The Volume data structure for example has a handle class called [Volume](https://inviwo.github.io/inviwo/doc/classinviwo_1_1Volume.html). The handle class by it self does not have any data, it only stores metadata, and a list of representations. The representations is were the actually data is stored. A Volume can have a set of different representations, for example a VolumeRAM representation and a VolumeGL representation. At any time at least one of the representations should be in a valid state. When ever we want to access the data of a volume we will ask the volume for a representation of some kind, and the handle is then responsible to try and provide that to us. If the requested representation is valid the handle can just return the that representation. If not, it will have to find a valid representation and try to either create the representation we wanted from the valid representation, if there was no representation of the kind we asked for around. Or if there is a invalid representation around, update that representation with the valid representation. To the this the handle one or several [RepresentationConverters](https://inviwo.github.io/inviwo/doc/classinviwo_1_1RepresentationConverter.html).
+
+A typical use case can be that we start with a Volume handle with a Disk representation and we want to do raycasting using OpenGL. In our processor we will then ask the Volume for a VolumeGL representation. The volume will see that there are now such representation currently. It will then try and find a chain of RepresentationConverters to create that representation. In this case that might be a [VolumeDisk2RAMConverter](https://inviwo.github.io/inviwo/doc/classinviwo_1_1VolumeDisk2RAMConverter.html) that will read in the file from disk into ram, and a [VolumeRAM2GLConverter](https://inviwo.github.io/inviwo/doc/classinviwo_1_1VolumeRAM2GLConverter.html) that will that the data in ram and upload it to the graphics card. The data handle will always try and find the shortest chain of converters. I.e. if there was a VolumeDisk2GLConverter that one would have been used instead. 
+
+When asking a data handle for a representation there are two different calls we can make [getRepresentation](https://inviwo.github.io/inviwo/doc/classinviwo_1_1Data.html#a40d338398c8093e806c7825cdfe3ddc7) and [getEditableRepresentation](https://inviwo.github.io/inviwo/doc/classinviwo_1_1Data.html#a12172a76e6f8e300fec56904f5d503c0) if we call getRepresentation we will get a read only data representation back. I.e. we can not edit that data. If we want to edit the data we have to call getEditableRepresentation. The we are able to modify the representation. This call has the side effect of invalidation all other representations in the handle, since the will not have gotten the edits and will hence be out of sync. This means that we in the example about had called get getEditableRepresentation<VolumeGL> and then called getRepresentation<VolumeRAM> the data handle would have to download the data from the graphics card to ram to update the VolumeRAM Representation using a [VolumeGL2RAMConverter](https://inviwo.github.io/inviwo/doc/classinviwo_1_1VolumeGL2RAMConverter.html).
+
+## Spaces and Transforms
+
+Space | Description              | Range
+------|--------------------------|--------------------------------------------
+Data  | raw data numbers         | generally (-inf, inf), ([0,1] for textures)
+Model | model space coordinates  | (data min, data max)
+World | world space coordinates  | (-inf, inf)
+View  | view space coordinates   | (-inf, inf)
+Clip  | clip space coordinates   | [-1,1]
+Index | voxel index coordinates  | [0, number of voxels)
+
+[[images/coordinate_spaces.png]]
+
+
 # Evaluation
 ## Invalidate
 ## Process
+
+# Processor Developemnt
+## Creation
+### Ports
+### Properties
+## Registration
+For a processor to be able to be used in inviwo it has to be registered in a module. This is done in the module constructor
+    registerProcessor<VolumeRaycaster>();
+this will register a [ProcessorFactoryObject](https://inviwo.github.io/inviwo/doc/classinviwo_1_1ProcessorFactoryObject.html) that is used to create the processor at runtime. 
+
+## Picking
+Picking of specific objects is supported in Inviwo by the means of rendering to an additional texture. Each pickable object is assigned a globally unique color. The pool of available colors is managed internally by the [PickingManager](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingManager.html) and supports more than a million colors.  A processor developer would not use the PickingManager directly rather they use a [PickingMapper](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingMapper.html)
+and its [PickingObject](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingObject.html) to get unique colors. 
+
+In the following sections we will give a short guide on how to enable picking in your processors. For an example processor see [MeshPicking](https://github.com/inviwo/inviwo/blob/master/modules/basegl/processors/meshpicking.h)  in BaseGL and the example workspace [cube_sphere_picking.inv](https://github.com/inviwo/inviwo/blob/master/data/workspaces/cube_sphere_picking.inv). 
+
+Color Layer | Picking Layer
+----------- | -------------
+[[images/picking_colorlayer.png | width = 450px]]|[[images/picking_pickinglayer.png | width = 450px]]
+
+**Classes involved in picking** 
+* [PickingMapper](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingMapper.html) : Scoped variable to handle registration and unregistration of a Picking Object. Contains a callback that will be called whenever a picking event for this object is triggered. 
+* [PickingObject](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingObject.html) : A class which support converting between ids and picking color. Each PickingMapper has one PickingObject. Picking Objects has a size defining how many ids it can handle (each id gets a globaly unique color)
+* [PickingContainer](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingContainer.html) : Internal Class
+* [PickingManager](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingManager.html)  : Internal Class matching events with its picking object and calls the correct callbacks. 
+
+
+### Constructiong a PickingMapper
+A processor that wants to utilize picking should add PickingMapper member object to its class (`PickingMapper pickingMapper_;`). The construction of the PickingMapper should be done in the constructors member initializer list and takes a pointer to a processor (this), a size and a callback function as parameters (`pickingMapper_(this, 1, [&](const PickingObject* p) { updateWidgetPositionFromPicking(p); })`). The size represents the number of unique colors will be associated with this mapper and controls how many unique object you can pick. The callback function supplied will be called as for when a picking event occurs and it matches.
+**Available picking events**
+* Mouse Events:
+  * Press
+  * Release 
+  * Move (while pressed)
+  * Hover (while not pressed)
+  * Wheel 
+  * Touch events
+
+If the number of pickable objects is unknown upon creation, one can specify a low number (eg. 1) as initial size and then call the function `PickableMapper::resize(size_t newSize)` to set a new size. Note: when the mapper is resized it gets a new set of colors and old colors will stop working. 
+
+To have more than one callback function a processor can consist of more than one PickingMapper (one per callback) 
+
+### Rendering
+**The short story:** 
+Add a uniform to your fragment shader and set it to the color you get from the PickingObject. 
+Getting the color and setting the uniform in you processor:
+```c++
+auto color = pickingMapper_.getPickingObject()->getColor(id);
+shader_.setUniform("pickingColor",color);
+```
+and use it in your shader
+```glsl
+uniform vec3 pickingColor;
+...
+int main(){
+    ...
+    FragData0 = color;
+    PickingData = vec4(pickingColor,1.0)
+}
+```
 
 # Modules
 In Inviwo most functionality comes from modules. The core framework defines a collection of extension 
@@ -138,7 +226,7 @@ File / Folder                 Type   Description
     │   │                                                                                               
     │   └──▶workspaces         P     Workspaces, listed in File::Examples::ExampleModule                
     │                                                                                                   
-    ├──▶docs                   P     Put documentation here.                                                                   
+    ├──▶docs                   P     Put documentation here.                                            
     │   │                                                                                               
     │   └──▶images             P     Put images that should show up in doxygen here                     
     │                                                                                                   
@@ -185,6 +273,12 @@ A new module can easily be create by using [make-new-module](#module-creation) s
 ## Unittest
 
 ## Regression tests
+> Regression testing is a type of software testing that verifies that software previously developed and tested still performs correctly after it was changed or interfaced with other software. - [Wikipedia](https://en.wikipedia.org/wiki/Regression_testing)
+
+In our setting, each regression test generate a set of images which are compared to a reference image. The test will fail if the generated image differs from the reference image. 
+The current regression tests running on the server can be found at [the Jenkins regression job](http://130.236.145.152:8080/job/Regression/Regression_Report/).
+
+### Running regression tests on your computer
 The regression.py script in the tools folder it use to generate regression reports.
 ```
 usage: regression.py [-h] -i INVIWO [-c CONFIG] [-o OUTPUT]
@@ -224,6 +318,7 @@ and that file is automatically generated there by CMake by default.
 
 After the script has run it will by default generete a html report in the ```<buildfolder>/regress/report.html```
 
+### Creating regression tests 
 The regression script will by default look for regression test at the ```<module>/test/regression```
 where it will assume a folder structure like this. The script will use the first ".ivw" file as is finds as workspace 
 and the first "*.py" file as a script file. The script file is optional. All "*.png" will be assumed to be reference files
