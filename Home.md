@@ -1,10 +1,10 @@
 = Welcome to  the Inviwo Github Wiki =
 
-Guide: [Setup Windows](https://github.com/inviwo/inviwo/wiki/Setup-Windows)
+Guide: [[Building Inviwo on Windows|Building-Inviwo-on-Windows]]
 
-Guide: [Setup OSX](https://github.com/inviwo/inviwo/wiki/Setup-OSX)
+Guide: [[Building Inviwo on OSX|Building-Inviwo-on-OSX]]
 
-Guide: [Setup Linux](https://github.com/inviwo/inviwo/wiki/Setup-Linux)
+Guide: [[Building Inviwo on Linux|Building-Inviwo-on-Linux]]
 
 Documentation: 
  * [Manual](Manual)
