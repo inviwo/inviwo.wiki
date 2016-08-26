@@ -123,7 +123,7 @@ private:
 
 The docpage will be make in to a related page that will be display inline inside of inviwo.
 
-![Backgound processor help](https://github.com/inviwo/inviwo-dev/blob/feature/processor-help/data/help/images/processorinfo.png)
+[[images/processorinfo.png]]
 
 The format of the docpage is very simple, the name has to match the class identifier for the processor, 
 one can make an optional second argument with a title if needed. The description text can use [standard
