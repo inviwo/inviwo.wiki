@@ -7,7 +7,7 @@ The data flow in such a network runs from top to bottom, and the nodes are refer
 processors. Besides these processors two more first class objects exist. Ports, which are 
 used to exchange data in between processors, and properties, which define the state of a processor.
 
-[[images/inviwoapp_annotated_new.png]]
+[[manual/images/inviwoapp_annotated_new.png]]
 
 # Network
 
@@ -43,7 +43,7 @@ Solid line represent ownership, dashed lines represents references.
 
 ## Processor
 
-[[images/processor_annotated.png]]
+[[manual/images/processor_annotated.png]]
 
 Processors are the primary objects the user interacts with inside the network editor. 
 Usually, they are dragged from the processor list on the left onto the network editor,
@@ -121,7 +121,7 @@ View  | view space coordinates   | (-inf, inf)
 Clip  | clip space coordinates   | [-1,1]
 Index | voxel index coordinates  | [0, number of voxels)
 
-[[images/coordinate_spaces.png]]
+[[manual/images/coordinate_spaces.png]]
 
 
 # Evaluation
@@ -147,7 +147,7 @@ In the following sections we will give a short guide on how to enable picking in
 
 Color Layer | Picking Layer
 ----------- | -------------
-[[images/picking_colorlayer.png | width = 450px]]|[[images/picking_pickinglayer.png | width = 450px]]
+[[manual/images/picking_colorlayer.png | width = 450px]]|[[manual/images/picking_pickinglayer.png | width = 450px]]
 
 **Classes involved in picking** 
 * [PickingMapper](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingMapper.html) : Scoped variable to handle registration and unregistration of a Picking Object. Contains a callback that will be called whenever a picking event for this object is triggered. 
