@@ -134,11 +134,13 @@ Index | voxel index coordinates  | [0, number of voxels)
 ### Properties
 ## Registration
 For a processor to be able to be used in inviwo it has to be registered in a module. This is done in the module constructor
+```{.cpp}
     registerProcessor<VolumeRaycaster>();
+```
 this will register a [ProcessorFactoryObject](https://inviwo.github.io/inviwo/doc/classinviwo_1_1ProcessorFactoryObject.html) that is used to create the processor at runtime. 
 
 ## Picking
-Picking of specific objects is supported in Inviwo by the means of rendering to an additional texture. Each pickable object is assigned a globally unique color. The pool of available colors is managed internally by the [PickingManager](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingManager.html) and supports more than a million colors.  A processor developer would not use the PickingManager directly rather they use a [PickingMapper](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingMapper.html)
+Picking of specific objects is supported in Inviwo by the means of rendering to an additional texture. Each pickable object is assigned a globally unique color. The pool of available colors is managed internally by the [PickingManager](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingManager.html) and supports all 16 million colors (2^(8*3)-1, black is not used).  A processor developer would not use the PickingManager directly rather they use a [PickingMapper](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingMapper.html)
 and its [PickingObject](https://inviwo.github.io/inviwo/doc/classinviwo_1_1PickingObject.html) to get unique colors. 
 
 In the following sections we will give a short guide on how to enable picking in your processors. For an example processor see [MeshPicking](https://github.com/inviwo/inviwo/blob/master/modules/basegl/processors/meshpicking.h)  in BaseGL and the example workspace [cube_sphere_picking.inv](https://github.com/inviwo/inviwo/blob/master/data/workspaces/cube_sphere_picking.inv). 
@@ -155,14 +157,18 @@ Color Layer | Picking Layer
 
 
 ### Constructiong a PickingMapper
-A processor that wants to utilize picking should add PickingMapper member object to its class (`PickingMapper pickingMapper_;`). The construction of the PickingMapper should be done in the constructors member initializer list and takes a pointer to a processor (this), a size and a callback function as parameters (`pickingMapper_(this, 1, [&](const PickingObject* p) { updateWidgetPositionFromPicking(p); })`). The size represents the number of unique colors will be associated with this mapper and controls how many unique object you can pick. The callback function supplied will be called as for when a picking event occurs and it matches.
-**Available picking events**
-* Mouse Events:
-  * Press
-  * Release 
-  * Move (while pressed)
-  * Hover (while not pressed)
-  * Wheel 
+A processor that wants to utilize picking should add PickingMapper member object to its class `PickingMapper pickingMapper_;`. The construction of the PickingMapper should be done in the constructors member initializer list and takes a pointer to a processor (this), a size and a callback function as parameters:
+```
+pickingMapper_(this, 1, [&](const PickingObject* p) { updateWidgetPositionFromPicking(p); })
+```
+The size represents the number of unique colors will be associated with this mapper and controls how many unique object you can pick. The callback function supplied will be called as for when a picking event occurs and it matches.
+
+__Available picking events__
+  * Mouse Press
+  * Mouse Release 
+  * Mouse Move (while pressed)
+  * Mouse Hover (while not pressed)
+  * Mouse Wheel 
   * Touch events
 
 If the number of pickable objects is unknown upon creation, one can specify a low number (eg. 1) as initial size and then call the function `PickableMapper::resize(size_t newSize)` to set a new size. Note: when the mapper is resized it gets a new set of colors and old colors will stop working. 

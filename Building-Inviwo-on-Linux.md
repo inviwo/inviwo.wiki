@@ -1,30 +1,28 @@
-**Recommended setup**
+# Dependenices
+## Required packages
+* __CMake 3.2__ 
+* __Qt 5.6__ 
+* (git) 
 
-* __KDevelop 4__ (includes cmake)
-* __Qt 5 (>= 5.3)__ (Google for installation guide for your linux version)
+```
+sudo apt-get install build-essential cmake cmake-qt-gui git 
+```
+Note: On Ubuntu versions older than 16.04 CMake 3.2 might not be available through apt-get, read more at  http://askubuntu.com/a/610352 
 
-**Required packages**
+### QT 5
+Recomented QT version is 5.6.1. There have been issues running with earlier version of Qt 5.
+Use the following instructions to install QT 5.6.1
+```
+wget http://download.qt.io/official_releases/qt/5.6/5.6.1/qt-opensource-linux-x64-5.6.1.run
+chmod +x qt-opensource-linux-x64-5.6.1.run
+./qt-opensource-linux-x64-5.6.1.run
+```
 
-* __CMake 2.8 (=> 2.8.4)__ apt-get install cmake
-* __Qt 5 (>= 5.3)__ apt-get install libqt5-dev
-(May require run: apt-get install libicu48)
-
-**Setup Instructions**
-
-1. Clone all repos to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo-dev will put your files in _C:/Inviwo/inviwo-dev_
-
-2. Run CMake (terminal or gui) and run configure using the inviwo-dev directory as your source, and a build directory of your choice outside of the source code.
-
-3. Add path to modules outside of inviwo-dev in **IVW_EXTERNAL_MODULES** in the format of "_C:/Inviwo/otherrepo/modules;C:/mysite/myrepo/mymodules_". Run configure.
-
-4. Then run "make" on your build directory and you will find the application in build/bin/inviwo.
-
-5. DONE!
-
-**Troubleshooting**
-
-For Ubuntu [12.04]
-
-* May require install of:
-  
-  libicu48
+# Getting the source and building inviwo
+1. clone the source:  ```git clone https://github.com/inviwo/inviwo.git```
+1. Start the CMake gui: ```cmake-gui &```
+1. 1. Specify the path to the source code and where you want the build directories
+1. 1. Hit configure, select Unix Makefiles (repeat until no read options are available) 
+1. 1. Hit Generate
+1. In a terminal, go to the build folder and run make: ```make -j8``` (where 8 is the number of threads you want to use for building) 
+1. When done, start inviwo ```./bin/inviwo```

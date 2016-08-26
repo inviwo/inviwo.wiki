@@ -1,14 +1,14 @@
 **Recommended setup**
-* __Visual Studio 2015__
+* __Visual Studio 2015 (latest update)__
 * __Qt >=5.6 64-bit__
 
 **1)** Install development software and libraries
 
-* [Visual Studio](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) >=2015 is required 
+* [Visual Studio](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) >=2015 Update 3 is required 
 * [CMake](http://www.cmake.org/cmake/resources/software.html) >= 3.2.0 is required. Install and choose to add CMake to your PATH  
-* [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5.3+ recommended)
-    Select a binary of this sort:  __`qt-opensource-windows-x86-msvc2013_64_opengl-5.4.1.exe`__
-    Make sure that you get one for the __Visual Studio__ version that you are using. And if you plan to build Inviwo in 64-bits (recommended) make sure you have __'64'__ in the name. Older version of Qt also comes without OpenGL by default so make sure you have __'opengl'__ in the name if there are several to choose from. After installing make sure that the Qt bin folder is in the system path. Then CMake will have a much easier time finding the dependencies, and Inviwo will be able to find any lib files.
+* [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5.6+ recommended)
+    Select a binary of this sort:  __`qt-opensource-windows-x86-msvc2015_64-5.7.0.exe`__
+    Make sure that you get one for the __Visual Studio__ version that you are using. And if you plan to build Inviwo in 64-bits (recommended) make sure you have __'64'__ in the name. After installing make sure that the Qt bin folder is in the system path. Then CMake will have a much easier time finding the dependencies, and Inviwo will be able to find any lib files.
 * Any Git client, [SourceTree](http://www.sourcetreeapp.com/) or [TortoiseGit](https://code.google.com/p/tortoisegit/) is recommended.
 
 **2)** Clone inviwo-dev to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo-dev will put your files in _C:/Inviwo/inviwo-dev_
