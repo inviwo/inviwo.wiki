@@ -12,6 +12,7 @@
     * [Coding Conventions](Coding-Conventions)
     * [Spaces-and-Transforms](Spaces-and-Transforms)
     * [Bug Reports](Bug-Reports)
+    * [Debugging Tips](Debugging-Tips)
     * [C++11](C--11)
     * [Clang-modernizr](Clang-modernizr)
  
