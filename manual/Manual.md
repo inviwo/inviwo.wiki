@@ -65,6 +65,25 @@ by the user. Initially the identifier will be equal to the type of the processor
 is shown in italic below the identifier. Furthermore, the processor shows whether it is 
 correctly connected through the status light.
 
+### Processor Tags
+
+Processor tags are used to group processors similar to modules and categories. When searching in the processor list, processors with matchin tags are also shown. 
+
+In Inviwo, we distinguish between platform tags, i.e. `Tags::CPU`, `Tags::GL`, and `Tags::CPU` and others. The platform tags are shown both in the processor list as well as on the processors in the network editor. The other tags are shown in tool tips.
+
+Tags can be set via the processor info using either a single tag, e.g. `Tags::GL`, or a regular string with multiple tags separated by `,` like `GL, Plotting, DataFrame`.
+
+Example of the `Scatter Plot` processor:
+```c++
+const ProcessorInfo ScatterPlotProcessor::processorInfo_{
+    "org.inviwo.ScatterPlotProcessor",  // Class identifier
+    "Scatter Plot",                     // Display name
+    "Plotting",                         // Category
+    CodeState::Stable,                  // Code state
+    "GL, Plotting",                     // Tags
+};
+```
+
 ### Property
 ### Port
 
@@ -271,8 +290,11 @@ File / Folder                 Type   Description
     S    Suggested, these a just suggestions to keep modules looking                                    
 ```
 
-A new module can easily be create by using [make-new-module](#module-creation) script.
+## Creating new modules
+Usually you would not add a new module in the existing inviwo module folder, (unless you plan to contribute the module to inviwo) instead you would create an new directory ```<somepath>/mymodules/```and then add that path to the semicolon separated CMake option ```IVW_EXTERNAL_MODULES```.
+Then place your new module ```mymodule``` in the ```mymodules``` folder, CMake will find it add and an option ```IVW_MODULE_MYMODULE``` to enable building is. This way it is easy to include modules from different repositories in Inviwo.
 
+To avoid having to manually create all the mandatory files in a module and to avoid copy-paste errors, one can use the a module creation script [make-new-module](#module-creation).
 
 # Testing
 

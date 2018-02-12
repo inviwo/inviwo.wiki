@@ -1,6 +1,125 @@
 Here we document changes that affect the public API or changes that needs to be communicated to other developers. 
 
-##2016-11-11 - Moved the QtWidgets project into the modules folder.
+## 2018-01-15 Updates in UserInterfaceGL module
+
+The UserInterfaceGL module has experienced some major updates. For one, sliders and range sliders are now available within `glui` and secondly touch interaction is now supported. This includes all glui elements (buttons, sliders, ...) as well as the widgets for camera manipulation (Camera Widget), widgets for volume cropping (Cropping Widget), and the presentation mode (Presentation Processor). The `Presentation Processor` can be used, e.g. during demonstrations, as it allows to show images in a PowerPoint fashion instead of its regular image input. 
+
+So far, the following UI elements are supported by glui:
+
+- [X] box layout (vertical and horizontal)
+- [X] checkboxes
+- [X] buttons and toolbuttons, which feature only an icon
+- [X] sliders (vertical and horizontal)
+- [X] range sliders (vertical and horizontal)
+
+For all UI elements, matching property widgets exist, i.e. `glui::BoolPropertyWidget`, `glui::ButtonPropertyWidget`, `glui::IntPropertyWidget`, `glui::FloatPropertyWidget`, `glui::IntMinMaxPropertyWidget`, and `glui::FloatMinMaxPropertyWidget`. This allows to link the UI elements with the respective properties.
+
+For examples and usage see `readme.md` in the UserInterfaceGL module and check out `modules/UserInterfaceGL/processors/GLUITestProcessor.h`. 
+
+## 2018-01-12 Moved OpenEXR from ext to modules/cimg/ext
+OpenEXR is only used by the CImg module. Root/ext folder is for core dependencies and libraries used by multiple modules.
+
+## 2017-12-01 Composite Processors
+We now support composite processor, i.e. a processor wrappig it own processors network. Composite processors can be created from a selection of processors in the networkeditor, or by adding it from the processor list. This makes reusing groups of processors and managing large networks easier.
+
+## 2017-11-26 Use ZLIB::ZLIB as CMake target for zlib instead of inviwo::zlib1
+We are now using the same target name for zlib as find_package(ZLIB) would give. 
+
+## 2017-11-23 Drag&Drop of Inviwo Workspace files
+Workspace files can now be dropped onto the Inviwo Qt Application which in turn will open the respective workspace.
+
+## 2017-11-23 UTF-8 support
+Internally, Inviwo relies on UTF-8 encoded strings, i.e. strings with multibyte encoding stored in a std::string. In order to access files which contain unicode characters in the file name, one should use `filesystem::fstream()`, `filesystem::ifstream()`, and `filesystem::ofstream()`. These functions create and return a `std::*stream` object for the given file name. 
+
+The call `auto f = filesystem::fstream(filename, mode);` is functionally equivalent to the statement `std::fstream f(filename, mode);`. No checks whether the file exists or was successfully opened are performed. That is, the caller has to check it. For more details check the documentation of `std::fstream`.
+
+This is necessary since the Visual Studio compiler does not have support for handling UTF-8 encoded strings in `std::*stream(filename)`. See also comments on `filesystem::*stream()` in `core/util/filesystem.h`.
+
+## 2017-11-21 Dependency fixes
+InviwoCore is now registered together with the rest of the modules, moved SystemSettings and SystemCapabilities from InviwoCore to InviwoApplication, since the app depends on them. And there was no reason the had to be owned by InviwoCore.
+
+Added convenience getSystemSettings and getSystemCapabilities to InviwoApplication. Also added getModuleCapabilities and getCapabilitesByType to InviwoApplication, similarly to settings.
+
+## 2017-11-16 Processor Display Name
+Removed the static usedIdentifiers from Processor, the network now checks that the id is unique or increments it instead. The processor displayname is now used as the main userfaceing name instead of identifier, it does not have any of the format limitations of the identifier and does not need to be unique. Made the displayName is now user configurable.
+
+## 2017-11-09 Lightsource refactoring, LightSourceType is now an enum class and uses lower case.
+- Replace `LightSourceType::Enum` with `LightSourceType` 
+- Replace `LIGHT_AREA`, `LIGHT_CONE`, `LIGHT_POINT`, `LIGHT_DIRECTIONAL` with `area`, `cone`, `point`, `directional`
+
+## 2017-11-09 Port traits refactoring
+The old port_traits was previously used to acquire information, mainly class identifiers, about data objects used in ports and ports them self. Here we have separated port_traits into PortTraits (only classIdentifier) and DataTraits (with classIdentifier, dataName, colorCode and info). Where DataTraits are only used for data objects and PortTraits only for ports. The naming has also been updated to match the inviwo style better.
+
+Hence if you have your own port_traits specialization it has to be replaced by something like the following for a Port:
+```c++
+#include <inviwo/core/ports/porttraits.h>
+
+template <typename T>
+struct PortTraits<MyPort<T>> {
+    static std::string classIdentifier() {
+        return generateMyPortClassIdentifier<T>();
+    }
+};
+```
+And for a data object, i.e. something that you put in a port. 
+```c++
+#include <inviwo/core/datastructures/datatraits.h>
+
+template <>
+struct DataTraits<MyDataType> {
+    static std::string classIdentifier() {
+        return "org.something.mydatatype";
+    }
+    static std::string dataName() {
+        return "MyDataType";
+    }
+    static uvec3 colorCode() {
+        return uvec3{55,66,77};
+    }
+    static Document info(const MyDataType& data) {
+        Document doc;
+        doc.append("p", data.someInfo());
+        return doc;
+    }
+};
+```
+
+Port registration also now gets the port classIdentifier via PortTraits, so no need to specify the class identifier that registering the port.
+
+
+## 2017-11-07 Breaking changes: Static functioned moved from BasicMesh 
+Before this change, BasicMesh had various static functions to create meshes. These methods have been moved to a new file and namespace. They are now located in `<modules/base/algorithm/meshutils.h>` and the namespace meshutil. 
+Hence, where you have used methods like `BasicMesh::sphere(...)`: you have to change to use `meshutil::sphere(...)` and add include `#include <modules/base/algorithm/meshutils.h>`. You also have to add `InviwoBaseModule` to your modules `depends.cmake`
+
+## 2017-10-22 New feature: Runtime module loading and module versioning
+Modules can now be dynamically loaded when starting an Inviwo application instead if linking them into the application. This means that the application does not need to know about all modules at compile time. 
+Enable `IVW_RUNTIME_MODULE_LOADING` in Cmake to use this feature.
+You can choose to only load a subset of existing modules by modifying inviwo-enabled-modules.txt in the application binary directory. 
+
+Modules can be automatically reloaded when changed while running inviwo by enabling runtime module reloading in the application settings. **This means that you can compile a module while running inviwo!** The workspace will automatically be serialized, modules will be reloaded, and then the workspace will be deserialized again.
+### Module versioning
+We automatically add a version for you and we have made it easy for you so you usually do not need to care about your module version:
+- You only need to change your module version if you want to release a new version of your module in between Inviwo core versions.
+
+We have also introduced a module version to ensure that modules are loading correctly. You only need to change the module version if your module changes in between inviwo releases since the module version is dependent on the inviwo application version. Change the module version by adding "IVW_MODULE_VERSION(1.0.0)", i.e. Major.Minor.Patch in your module CmakeLists.txt file. We follow semantic versioning: http://semver.org/
+
+## 2017-10-01 Breaking changes for Processor::isReady, Processor::performEvaluationRequest
+Before this change, we could not detect when the Processor::isReady status changed. We introduced a StateCoordinator to resolve this issue and improve network evaluation. Only processors that have a sink among its decedents will now be evaluated.
+
+- Processor performEvaluationRequest has been removed, instead call `Processor::invalidate` to trigger a network evaluation. 
+- If you happen to override ```Processor::isReady()```, that will no longer work. You instead have to set the updater for the ```isReady_``` StateCoordinator. Most likely, you will just need to move your isReady code to a functor and set it in the constructor of your processor:
+```c++
+// (default isReady() behavior)
+isReady_.setUpdate([this]() { return allInportsAreReady(); });
+```
+- This also applies to `isSink_` and `isSource_` in a similar manner. To mark a processor as sink, use `isSink_.setUpdate([]() { return true; });`
+
+Note that you can use `Inport::setOptional(true)` if you want your processor to process even though the port is not connected instead of changing isReady.
+
+Ready status is now pushed from outport to inport to processor, making it an observable in ProcessorObserver.
+As this is now a state that is pushed instead of pulled you should also call ```isReady_.update()``` when ever the outcome of the functor above might change. This does not apply to ports, e.g. `onConnect` and `onDisconnect`, since ports already call  `isReady_.update()` on connect and disconnect.
+
+## 2016-11-11 - Moved the QtWidgets project into the modules folder.
 
 Moved `InviwoApplicationQt` from `QtWidgets` into a new project InviwoQtApplicationBase.  
 If a module was using `InviwoApplicationQt` to get the main window, for example:  
@@ -25,7 +144,7 @@ Replace: `modules/qtwidgets/`
 ##2016-11-08
 The vector interpolation was removed from the Interpolation helper class. The reason for this is that having the function pointer as a parameter for the function made the function impossible to inline and hence much slower, the interpolation calls become about 50% faster when the argument was removed. 
 
-##2016-02-03
+## 2016-02-03
 The ```setValueFrom*``` and ```getValueAs*``` in buffer-, layer- and volumeRAM has been renamed to ```getAs*``` and ```setFrom*``` Previously only get function would use normalization. Now there are instead an other set of functions ```getAsNormalized*``` and ```setFromNormalized*``` that will apply normalization. Where as neither ```setFrom*``` or ```getAs*``` will use any normalization, just plain casting.
 
 ##2015-12-03
@@ -34,13 +153,13 @@ The ```setValueFrom*``` and ```getValueAs*``` in buffer-, layer- and volumeRAM h
 * __Processor__ Virtual initialize and deinitialize function has be removed. Use constructor.
 * __Processor__ enable/disable evaluation function has been removed. It was rarely used and the new NetworkLock is easier to use.
 
-##2015-11-16
+## 2015-11-16
 __Singeltons__ The factories are not singletons any longer. They are now owned by InviwoApplication, one can ask InviwoApplication for them. There is a script "tools/refactoring/factoryfixes.py" to update code. 
 
-##2015-11-04
+## 2015-11-04
 __Serialization__ Removed the ivw prefix from all serialization classes, and related filenames.  Use "tools/refactoring/serializerename.py" to update you own code. Just modify the "path = [paths, to, code]" variable first.
 
-##2015-10-29
+## 2015-10-29
 __Enum refactoring:__ 
 * enum DataFromatEnums::Id -> enum class DataFormatId, camelcased 
 * enum DataFromatEnums::NumericType, -> enum class NumericType, camelcased 

@@ -5,15 +5,13 @@
 **1)** Install development software and libraries
 
 * [Visual Studio](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) >=2015 Update 3 is required 
-* [CMake](http://www.cmake.org/cmake/resources/software.html) >= 3.2.0 is required. Install and choose to add CMake to your PATH  
-* [Qt binaries](http://download.qt.io/archive/qt/) for the installed Visual Studio version (Qt5.6+ recommended)
-    Select a binary of this sort:  __`qt-opensource-windows-x86-msvc2015_64-5.7.0.exe`__
-    Make sure that you get one for the __Visual Studio__ version that you are using. And if you plan to build Inviwo in 64-bits (recommended) make sure you have __'64'__ in the name. After installing make sure that the Qt bin folder is in the system path. Then CMake will have a much easier time finding the dependencies, and Inviwo will be able to find any lib files.
+* [CMake](https://cmake.org/download/) >= 3.2.0 is required. Install and choose to add CMake to your PATH  
+* [Qt binaries](https://www.qt.io/download-open-source/) >= 5.6 is recommended, >= 5.3 is supported. During the installation, In the components list, make sure to select the the 64 bit version of your visual studio version is selected (`Qt/Qt 5.9.1/msvc2017 64-bit` as of writing). Add the Qt binary directory (`Qt/5.9.1/msvc2017_64/bin`) to your PATH. 
 * Any Git client, [SourceTree](http://www.sourcetreeapp.com/) or [TortoiseGit](https://code.google.com/p/tortoisegit/) is recommended.
 
 **2)** Clone inviwo-dev to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo-dev will put your files in _C:/Inviwo/inviwo-dev_
 
-**3)** Start CMake, select desired modules (IVW_MODULE_*) and run configure using the inviwo-dev directory as your source, and a build directory of your choice outside of the source code. When selecting compiler, make sure that you select the version of __Visual Studio__ that you have installed. Also if you plan to build using 64-bits make sure to select the __win64__ version of the compiler.
+**3)** Start CMake-gui, enter path to the source and your preferred build folder and hit configure. Select desired modules (IVW_MODULE_*) and run configure again. When selecting the compiler, make sure that you select the version of __Visual Studio__ that you have installed. Note: That only 64-bit is supported, 32-bit will not compile correctly. 
 
 **4)** Add path to modules outside of inviwo-dev in **IVW_EXTERNAL_MODULES** in the format of _C:/Inviwo/otherrepo/modules;C:/mysite/myrepo/mymodules;_. Note use of front slash and no space between modules. Run configure.
 

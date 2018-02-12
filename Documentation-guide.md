@@ -1,6 +1,6 @@
 ### Documentation
 
-Please document all your files appropriately, whereby you should put API documentation into the headers. We use Doxygen (http://www.stack.nl/~dimitri/doxygen/) to automatically generate API documentation files for the project. To make it work, please adhere to the following documentation styles.
+Please put API documentation into the headers and follow the guidelines described here. We use Doxygen (http://www.stack.nl/~dimitri/doxygen/) to automatically generate API documentation files for the project. Use docpage with markdown syntax for processors, see [documenting processors](wiki/Documentation-guide/#processors).
 
 Documenting classes:
 ```cpp
@@ -26,8 +26,14 @@ Documenting members:
 ```cpp
 int var; ///< Brief description after the member
 ```
+Document namespaces to make the namespaces and their functions appear in doxygen. Either document it once in code or add docs/namespaces.dox file in your module. Example:
+```cpp
+/**
+ * \namespace inviwo::util util
+ */
+```
 
-An example:
+Example documentation for a class:
 ```cpp
 class Test {
 public:
@@ -60,22 +66,22 @@ public:
 ```
 
 ### Processors
-For processor we have an extra documentation step as to explain to the user what a processor does and how is it intended to be used. Here is an example from the Background Processor.
+Processor usage, inports, outports and properties, will be shown in a help widget if documentation is provided. The processor generation script (tools/make-new-files.py) will add boiler plate documentation for your processor. Here is an example from the Background Processor.
 
 ```
 /** \docpage{org.inviwo.Background, Background}
- * Adds a background to an image. 
  * ![](org.inviwo.Background.png?classIdentifier=org.inviwo.Background)
+ * Adds a background to an image. 
  * The following mixing is applied
  * 
  *     out.rgb = in.rgb + color.rgb * color.a * (1.0 - in.a)
  *     out.a = in.a + color.a * (1.0 - in.a)
  * 
  * ### Inports
- *   * __ImageInport__ The input image.
+ *   * __ImageInport__ Input image.
  *
  * ### Outports
- *   * __ImageOutport__ The output image.
+ *   * __ImageOutport__ Output image.
  * 
  * ### Properties
  *   * __Style__ The are three different styles to choose from Linear gradient, uniform color,
@@ -92,36 +98,46 @@ For processor we have an extra documentation step as to explain to the user what
  */
 class IVW_MODULE_BASEGL_API Background : public Processor {
 public:
-    InviwoProcessorInfo();
-    
     Background();
     virtual ~Background();
 
-    virtual void initialize();
-    virtual void deinitialize();
-    virtual void initializeResources();
+    virtual void initializeResources() override;
+    virtual void process() override;
 
-protected:
-    virtual void process();
-    virtual bool isReady()const;
+    virtual const ProcessorInfo getProcessorInfo() const override;
+    static const ProcessorInfo processorInfo_;
 
 private:
-    void switchColors();
+    void updateShaderInputs();
+
+    enum class BlendMode {
+        BackToFront,
+        AlphaMixing
+    };
+    enum class BackgroundStyle {
+        LinearHorizontal,
+        LinearVertical,
+        Uniform,
+        CheckerBoard,
+    };
 
     ImageInport inport_;
     ImageOutport outport_;
 
-    OptionPropertyInt backgroundStyle_;
-    FloatVec4Property color1_;
-    FloatVec4Property color2_;
+    TemplateOptionProperty<BackgroundStyle> backgroundStyle_;
+    FloatVec4Property bgColor1_;
+    FloatVec4Property bgColor2_;
     IntVec2Property checkerBoardSize_;
     ButtonProperty switchColors_;
-    Shader* shader_;
+
+    TemplateOptionProperty<BlendMode> blendMode_;
+
+    Shader shader_;
     bool hadData_;
 };
 ```
 
-The docpage will be make in to a related page that will be display inline inside of inviwo.
+The docpage will be display inline inside of inviwo.
 
 [[images/processorinfo.png]]
 
