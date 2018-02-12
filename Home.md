@@ -1,11 +1,19 @@
 = Welcome to  the Inviwo Github Wiki =
 
-Guide: [[Building Inviwo on Windows|Building-Inviwo-on-Windows]]
+[[Inviwo Doxy|http://inviwo.github.io/inviwo/doc/]] - Generated API documentation
 
-Guide: [[Building Inviwo on OSX|Building-Inviwo-on-OSX]]
+[[Changelog|Development-changelog]] - List of recent changes
 
-Guide: [[Building Inviwo on Linux|Building-Inviwo-on-Linux]]
+[[FAQ|FAQ]] - Frequently asked questions and more
 
-Documentation: 
- * [Manual](Manual)
- * [API](https://inviwo.github.io/inviwo/doc)
+__Guides__
+* Building Inviwo
+    * [[Windows|Building-Inviwo-on-Windows]]
+    * [[OSX|Building-Inviwo-on-OSX]]
+    * [[Linux|Building-Inviwo-on-Linux]]
+* [[Generate New Module|Manual#module-creation]] - Python Script to add a new Module
+* [[Generate New Files|Manual#fileprocessor-creation]] - Python Script to add new files
+* [[Bug Reports|Bug-Reports]] - How to write good Bug Reports
+* [[Writing Documentation|Documentation-guide]]
+* [[Coding Conventions|Coding-Conventions]]
+* [Create and run regression tests](Manual#regression-tests)
