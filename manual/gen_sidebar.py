@@ -43,6 +43,6 @@ with codecs.open("_Sidebar.md", 'w', encoding="UTF-8") as s:
 			if match:
 				level = len(match.group(1))-1
 				header = match.group(2).strip()
-				link = "https://github.com/inviwo/inviwo-dev/wiki/Manual#" + header.lower().replace(" ", "-")
+				link = "https://github.com/inviwo/inviwo/wiki/Manual#" + header.lower().replace(" ", "-")
 				print("    " * level + "* [" + header + "](" + link + ")")
 				s.write("    " * level + "* [" + header + "](" + link + ")\n")

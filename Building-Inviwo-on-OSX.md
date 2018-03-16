@@ -11,14 +11,14 @@ To build from source, use [homebrew](http://brew.sh/) to install packages.
 
 **Setup Instructions**
 
-1. Clone all repos to your computer. Remember that you choose the parent directory of the repo, such that choosing _~/Inviwo_ for inviwo-dev will put your files in _~/Inviwo/inviwo-dev_
+1. Clone all repos to your computer. Remember that you choose the parent directory of the repo, such that choosing _~/Inviwo_ for inviwo will put your files in _~/Inviwo/inviwo_
 
-2. Run CMake (terminal or gui) and run configure using the inviwo-dev directory as your source, and a build directory of your choice outside of the source code. For CMake to find Qt5 automatically we have to add the Qt5 install path to CMAKE_PREFIX_PATH. This can be done by: 
+2. Run CMake (terminal or gui) and run configure using the inviwo directory as your source, and a build directory of your choice outside of the source code. For CMake to find Qt5 automatically we have to add the Qt5 install path to CMAKE_PREFIX_PATH. This can be done by: 
 ```
 export CMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/; open /Applications/CMake.app
 ```
 
-3. Add path to modules outside of inviwo-dev in **IVW_EXTERNAL_MODULES** in the format of "_~/Inviwo/otherrepo/modules;~/mysite/myrepo/mymodules_". Run configure.
+3. Add path to modules outside of inviwo in **IVW_EXTERNAL_MODULES** in the format of "_~/Inviwo/otherrepo/modules;~/mysite/myrepo/mymodules_". Run configure.
 
 4. Then run "make" on your build directory and you will find the application in build/bin/inviwo.
 

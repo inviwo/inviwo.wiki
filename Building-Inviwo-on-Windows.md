@@ -9,11 +9,11 @@
 * [Qt binaries](https://www.qt.io/download-open-source/) >= 5.6 is recommended, >= 5.3 is supported. During the installation, In the components list, make sure to select the the 64 bit version of your visual studio version is selected (`Qt/Qt 5.9.1/msvc2017 64-bit` as of writing). Add the Qt binary directory (`Qt/5.9.1/msvc2017_64/bin`) to your PATH. 
 * Any Git client, [SourceTree](http://www.sourcetreeapp.com/) or [TortoiseGit](https://code.google.com/p/tortoisegit/) is recommended.
 
-**2)** Clone inviwo-dev to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo-dev will put your files in _C:/Inviwo/inviwo-dev_
+**2)** Clone inviwo to your computer. Remember that you choose the parent directory of the repo, such that choosing _C:/Inviwo_ for inviwo will put your files in _C:/Inviwo/inviwo_
 
 **3)** Start CMake-gui, enter path to the source and your preferred build folder and hit configure. Select desired modules (IVW_MODULE_*) and run configure again. When selecting the compiler, make sure that you select the version of __Visual Studio__ that you have installed. Note: That only 64-bit is supported, 32-bit will not compile correctly. 
 
-**4)** Add path to modules outside of inviwo-dev in **IVW_EXTERNAL_MODULES** in the format of _C:/Inviwo/otherrepo/modules;C:/mysite/myrepo/mymodules;_. Note use of front slash and no space between modules. Run configure.
+**4)** Add path to modules outside of inviwo in **IVW_EXTERNAL_MODULES** in the format of _C:/Inviwo/otherrepo/modules;C:/mysite/myrepo/mymodules;_. Note use of front slash and no space between modules. Run configure.
 
 **5)** Generate and start up your development environment!!!
 

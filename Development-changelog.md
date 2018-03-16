@@ -229,7 +229,7 @@ If you need to convert your files to UTF-8 you can use notepad++ and the followi
 ```py
 import os;
 import sys;
-filePathSrc="C:\\inviwo-dev\\vistinct\\" # Path to the folder with files to convert
+filePathSrc="C:\\inviwo\\vistinct\\" # Path to the folder with files to convert
 for root, dirs, files in os.walk(filePathSrc):
     for fn in files:
         if fn.endswith(".h") or fn.endswith(".cpp") or fn.endswith(".cl") or fn.endswith(".frag") or fn.endswith(".vert") or fn.endswith(".glsl") or fn.endswith(".geom"): # Specify type of the files
