@@ -1,5 +1,14 @@
 Here we document changes that affect the public API or changes that needs to be communicated to other developers. 
 
+## 2018-04-11 Deprecating Callback Registration of Member Functions
+
+The interface of ports and properties offers callback registration using lambda expressions as well as member functions. It was decided to deprecate the usage of member functions in this context. Consider registering lambda expression instead.
+The functions in question have been marked as deprecated (`[[deprecated]]`) and warnings should appear during compilation. Using pre-compiled headers on MSVC is known to suppress those, though.
+
+This immediately affects `Inport`, `Outport`, and `Property` (in particular `onChange(T* object, void (T::*method)())`, `onInvalid()`, `removeOnChange()`, `removeOnInvalid()`.
+
+We will remove the respective deprecated functions at some point in the future.
+
 ## 2018-01-15 Updates in UserInterfaceGL module
 
 The UserInterfaceGL module has experienced some major updates. For one, sliders and range sliders are now available within `glui` and secondly touch interaction is now supported. This includes all glui elements (buttons, sliders, ...) as well as the widgets for camera manipulation (Camera Widget), widgets for volume cropping (Cropping Widget), and the presentation mode (Presentation Processor). The `Presentation Processor` can be used, e.g. during demonstrations, as it allows to show images in a PowerPoint fashion instead of its regular image input. 
