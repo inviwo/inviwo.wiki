@@ -19,7 +19,7 @@ chmod +x qt-opensource-linux-x64-5.6.1.run
 ```
 
 # Getting the source and building inviwo
-1. clone the source:  ```git clone https://github.com/inviwo/inviwo.git```
+1. Clone the source: ```git clone --recurse-submodules https://github.com/inviwo/inviwo.git```
 1. Start the CMake gui: ```cmake-gui &```
 1. 1. Specify the path to the source code and where you want the build directories
 1. 1. Hit configure, select Unix Makefiles (repeat until no read options are available) 
