@@ -7,8 +7,8 @@
  * Documentation
     * [Manual](Manual)
     * [API Reference](https://inviwo.github.io/inviwo/doc/)
- * Development:
     * [Development Changelog](Development-changelog)
+ * Development:
     * [Coding Conventions](Coding-Conventions)
     * [Documentation](Documentation-guide)
     * [Spaces-and-Transforms](Spaces-and-Transforms)
