@@ -1,4 +1,11 @@
 Here we document changes that affect the public API or changes that needs to be communicated to other developers. 
+## 2018-05-02 Refactored Transfer Function
+
+- Renamed `TransferFunctionDataPoint `to `TFPrimitive`
+- Renamed `TransferFunctionDataPoint::getRGBA`. Instead use `TFPrimitive::getColor`
+- Renamed `TransferFunctionDataPoint::getPos`. Instead use `TFPrimitive::getPosition`
+- TF primitive position type changed from float to double
+- Deprecated many Transfer function methods, see deprecation messages. 
 
 ## 2018-04-11 Deprecating Callback Registration of Member Functions
 
