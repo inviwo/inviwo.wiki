@@ -17,9 +17,13 @@
 
 **5)** Generate and start up your development environment!!!
 
+## Common errors
+### Everything compiles but you get "failed to load QT symbols dll load errors"
+Make sure that the same Qt version used for building is found when running the application. A common source of this error is that Anaconda is installed, which includes another Qt version and has added itself to the PATH environment variable. Make sure that the Qt version used for building is **before** the Anaconda path in the PATH.
+
 ***
 
-**Recommended Visual studio setup (Optional)**
+## Recommended Visual studio setup (Optional)
 
 * Keep computer responsive during compiling. 
 
