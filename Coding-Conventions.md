@@ -1,5 +1,5 @@
 ### Style
-We follow the [Google coding conventions](http://google-styleguide.googlecode.com/svn/trunk/cppguide.xml).
+We follow the [Google coding conventions](https://google.github.io/styleguide/cppguide.html).
 
 * Mimick the existing style of the core code
 * Indents / no tabs (4 spaces)
