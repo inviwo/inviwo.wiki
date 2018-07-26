@@ -344,7 +344,7 @@ python3 regression.py -i <path/to/inviwo.exe>
 the script will the automatically try and find a configfile called pyconfig.ini somewhere in that path
 and that file is automatically generated there by CMake by default.
 
-After the script has run it will by default generete a html report in the ```<buildfolder>/regress/report.html```
+After the script has run it will by default generete a html report in the ```<outputfolder>/regress/report.html```
 
 ### Creating regression tests 
 The regression script will by default look for regression test at the ```<module>/test/regression```
