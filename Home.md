@@ -1,8 +1,8 @@
 = Welcome to  the Inviwo Github Wiki =
 
-[[Inviwo Doxy|http://inviwo.github.io/inviwo/doc/]] - Generated API documentation
+[[Inviwo Doxy|https://inviwo.github.io/inviwo/doc/]] - Generated API documentation
 
-[[Changelog|Development-changelog]] - List of recent changes
+[[Changelog|https://github.com/inviwo/inviwo/blob/master/CHANGELOG.md]] - List of recent changes
 
 [[FAQ|FAQ]] - Frequently asked questions and more
 
