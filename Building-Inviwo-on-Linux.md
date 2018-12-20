@@ -3,9 +3,11 @@
 * __CMake 3.2__ 
 * __Qt 5.3__ (5.6 Recommended) 
 * (git) 
+* freeglut3-dev
+* xorg-dev
 
 ```
-sudo apt-get install build-essential cmake cmake-qt-gui git 
+sudo apt-get install build-essential cmake cmake-qt-gui git freeglut3-dev xorg-dev
 ```
 Note: On Ubuntu versions older than 16.04 CMake 3.2 might not be available through apt-get, read more at  http://askubuntu.com/a/610352 
 
