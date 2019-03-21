@@ -1,8 +1,8 @@
 # Dependenices
 ## Required packages
-* GCC 7 or Clang 6
-* __CMake 3.8__ 
-* __Qt 5.6__ (Latest Recommended) 
+* __GCC >= 7 or Clang >= 6__
+* __CMake >= 3.8__ 
+* __Qt >= 5.6__ (Latest Recommended) 
 * (git) 
 * freeglut3-dev
 * xorg-dev
