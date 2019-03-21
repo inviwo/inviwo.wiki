@@ -1,6 +1,6 @@
 # Dependenices
 ## Required packages
-* __CMake 3.2__ 
+* __CMake 3.8__ 
 * __Qt 5.3__ (5.6 Recommended) 
 * (git) 
 * freeglut3-dev
