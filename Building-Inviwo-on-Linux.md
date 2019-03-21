@@ -1,23 +1,14 @@
 # Dependenices
 ## Required packages
+* GCC 7 or Clang 6
 * __CMake 3.8__ 
-* __Qt 5.3__ (5.6 Recommended) 
+* __Qt 5.6__ (Latest Recommended) 
 * (git) 
 * freeglut3-dev
 * xorg-dev
 
 ```
 sudo apt-get install build-essential cmake cmake-qt-gui git freeglut3-dev xorg-dev
-```
-Note: On Ubuntu versions older than 16.04 CMake 3.2 might not be available through apt-get, read more at  http://askubuntu.com/a/610352 
-
-### QT 5
-Recommended QT version is 5.6.1. There have been issues running with earlier version of Qt 5.
-Use the following instructions to install QT 5.6.1
-```
-wget http://download.qt.io/official_releases/qt/5.6/5.6.1/qt-opensource-linux-x64-5.6.1.run
-chmod +x qt-opensource-linux-x64-5.6.1.run
-./qt-opensource-linux-x64-5.6.1.run
 ```
 
 # Getting the source and building inviwo
