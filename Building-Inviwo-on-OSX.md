@@ -2,8 +2,8 @@ To build from source, use [homebrew](http://brew.sh/) to install packages.
 
 **Required packages**
 * __XCode__ [Download](https://itunes.apple.com/se/app/xcode/id497799835?mt=12)
-* __CMake >= 2.8.4__ ```brew install cmake```
-* __Qt5 >= 5.3__ ```brew install qt5```
+* __CMake >= 3.8.0__ ```brew install cmake```
+* __Qt5 >= 5.6__ ```brew install qt5```
 
 **Optional packages**
 * __Python3__ ```brew install python3```
@@ -15,7 +15,7 @@ To build from source, use [homebrew](http://brew.sh/) to install packages.
 
 2. Run CMake (terminal or gui) and run configure using the inviwo directory as your source, and a build directory of your choice outside of the source code. For CMake to find Qt5 automatically we have to add the Qt5 install path to CMAKE_PREFIX_PATH. This can be done by: 
 ```
-export CMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/; open /Applications/CMake.app
+export CMAKE_PREFIX_PATH=/usr/local/Cellar/qt/5.12.0/; open /Applications/CMake.app
 ```
 
 3. Add path to modules outside of inviwo in **IVW_EXTERNAL_MODULES** in the format of "_~/Inviwo/otherrepo/modules;~/mysite/myrepo/mymodules_". Run configure.
