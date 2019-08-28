@@ -1,6 +1,6 @@
 # Dependenices
 ## Required packages
-* __GCC >= 7 or Clang >= 6__
+* __GCC >= 8 or Clang >= 7__
 * __CMake >= 3.12__ 
 * __Qt >= 5.12__ (Latest Recommended) 
 * (git) 
