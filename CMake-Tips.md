@@ -6,9 +6,9 @@ Before starting CMake give it some hints,
 
 #### PowerShell
 
-$env:PATH="[other paths];C:\Qt\Qt5.5.0-VS2013-64Bit\5.5\msvc2013_64\bin"
+$env:PATH="[other paths];C:\Qt\Qt5.13.0-VS2019-64Bit\5.5\msvc2019_64\bin"
 
 $env:HDF5_ROOT="C:\Program Files\HDF_Group\HDF5\1.8.13-VS2012-64Bit"
 
 #### Bash
-export CMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.4.0/;
+export CMAKE_PREFIX_PATH=/usr/local/Cellar/qt5/5.13.0/;
