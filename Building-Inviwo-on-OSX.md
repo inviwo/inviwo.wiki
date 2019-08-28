@@ -2,7 +2,7 @@ To build from source, use [homebrew](http://brew.sh/) to install packages.
 
 **Required packages**
 * __XCode__ [Download](https://itunes.apple.com/se/app/xcode/id497799835?mt=12)
-* __CMake >= 3.8.0__ ```brew install cmake```
+* __CMake >= 3.12__ ```brew install cmake```
 * __Qt5 >= 5.12__ ```brew install qt5```
 
 **Optional packages**
