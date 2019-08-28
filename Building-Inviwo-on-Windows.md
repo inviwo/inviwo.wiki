@@ -1,6 +1,6 @@
 **Recommended setup**
 * __Visual Studio 2017 (latest update)__
-* __Qt >=5.6 64-bit__
+* __Qt >=5.12 64-bit__
 
 **1)** Install development software and libraries
 
