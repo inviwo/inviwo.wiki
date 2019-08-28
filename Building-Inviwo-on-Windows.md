@@ -1,6 +1,5 @@
 **Recommended setup**
-* __Visual Studio 2019 (latest update)__
-* __Qt >=5.12 64-bit__
+* __Visual Studio (latest update)__
 
 **1)** Install development software and libraries
 
