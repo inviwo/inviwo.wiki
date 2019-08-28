@@ -1,10 +1,10 @@
 **Recommended setup**
-* __Visual Studio 2017 (latest update)__
+* __Visual Studio 2019 (latest update)__
 * __Qt >=5.12 64-bit__
 
 **1)** Install development software and libraries
 
-* [Visual Studio](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) >=2015 Update 3 is required 
+* [Visual Studio](https://www.visualstudio.com/en-us/downloads/download-visual-studio-vs.aspx) >=2017 is required 
 * [CMake](https://cmake.org/download/) >= 3.12.0 is required. Install and choose to add CMake to your PATH  
 * [Qt binaries](https://www.qt.io/download-open-source/) >= 5.12 is required. During the installation, in the components list, make sure that the 64 bit version of your visual studio version is selected (`Qt/Qt 5.13.0/msvc2017 64-bit` as of writing), as the default would only install the Qt Creator. Add the Qt binary directory (`Qt/5.13.0/msvc2017_64/bin`) to your PATH. 
 * Any Git client, [SourceTree](http://www.sourcetreeapp.com/) or [TortoiseGit](https://code.google.com/p/tortoisegit/) is recommended.
